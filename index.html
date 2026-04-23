@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ece9e6, #ffffff);
+            padding: 50px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .question {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .options {
+            margin-bottom: 30px;
+        }
+        .option {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 10px 20px;
+            margin: 10px;
+            display: inline-block;
+            cursor: pointer;
+            width: 200px;
+            border-radius: 8px;
+        }
+        .option:hover {
+            background: #f0f0f0;
+        }
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: red;
+            font-weight: bold;
+        }
+        #next-button {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #333;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Quiz Game</h1>
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options">
+            <!-- Options will be inserted here -->
+        </div>
+        <button id="next-button" style="display:none;">Next Question</button>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What is the name of the president of Sargodha?",
+                options: ["Ali Khan", "Ahmed Shah", "Haris Ali Awan", "Usman Raza"],
+                correct: "Haris Ali Awan"
+            },
+            {
+                question: "What is the age of Haris Ali Awan?",
+                options: ["21", "23", "25", "30"],
+                correct: "23"
+            },
+            {
+                question: "What does Haris do for a living?",
+                options: ["Teacher", "Doctor", "Own multiple businesses", "Engineer"],
+                correct: "Own multiple businesses"
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question').innerText = q.question;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ''; // Clear previous options
+            q.options.forEach(option => {
+                const btn = document.createElement('div');
+                btn.className = 'option';
+                btn.innerText = option;
+                btn.addEventListener('click', checkAnswer);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(event) {
+            const selected = event.target.innerText;
+            const correct = questions[currentQuestion].correct;
+            if (selected === correct) {
+                event.target.classList.add('correct');
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    document.getElementById('next-button').style.display = 'inline-block';
+                } else {
+                    document.getElementById('quiz').innerHTML = '<h2>Quiz Completed!</h2>';
+                }
+            } else {
+                event.target.classList.add('incorrect');
+                alert('Wrong Answer! The correct answer was: ' + correct);
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    document.getElementById('next-button').style.display = 'inline-block';
+                } else {
+                    document.getElementById('quiz').innerHTML = '<h2>Quiz Completed!</h2>';
+                }
+            }
+        }
+
+        document.getElementById('next-button').addEventListener('click', () => {
+            document.getElementById('next-button').style.display = 'none';
+            showQuestion();
+        });
+
+        // Start quiz
+        showQuestion();
+    </script>
+</body>
+</html>
